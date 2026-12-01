@@ -1,0 +1,4 @@
+variavel,beta_M,p_wild_M,beta_mc,p_wild_mc,J_M,J_mc,mesma_decisao_H1,mesmo_sinal_J,se_mantem
+ipca,1.4935,0.8733,0.632,0.2786,1.1112,1.4386,True,True,True
+selic,1.0267,0.5428,1.0872,0.6653,1.3702,0.6436,True,True,True
+cambio,0.2316,0.0072,1.0013,0.5152,-0.164,0.1313,False,False,False

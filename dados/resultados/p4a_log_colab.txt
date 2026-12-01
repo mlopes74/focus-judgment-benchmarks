@@ -1,0 +1,21 @@
+variavel    versao    modelo  n_alvos  alfa   beta  p_beta_lt1_wild  beta_sem_int
+    ipca principal         M       23 1.502  1.494            0.873         0.766
+    ipca principal        M3       23 1.371  1.342            0.769         0.601
+    ipca principal macrocast       23 0.424  0.632            0.279         0.412
+    ipca principal     naive       23 1.111  1.114            0.810         0.897
+   selic principal         M       23 0.643  1.027            0.543         0.914
+   selic principal        M3       23 0.673  1.059            0.595         0.936
+   selic principal macrocast       23 0.663  1.087            0.665         1.024
+   selic principal     naive       23 0.693  1.087            0.610         0.977
+   selic     todos         M       23 0.620  1.010            0.520         0.901
+   selic     todos        M3       23 0.653  1.039            0.570         0.921
+   selic     todos macrocast       23 0.661  1.072            0.644         1.003
+   selic     todos     naive       23 0.684  1.070            0.609         0.962
+  cambio principal         M       23 0.239  0.232            0.007         0.567
+  cambio principal        M3       23 0.128  0.771            0.124         0.812
+  cambio principal macrocast       23 0.114  1.001            0.515         0.987
+  cambio principal     naive       23 0.185 -0.024            0.022         0.194
+variavel  beta_M  p_wild_M  beta_mc  p_wild_mc    J_M  J_mc  mesma_decisao_H1  mesmo_sinal_J  se_mantem
+    ipca   1.494     0.873    0.632      0.279  1.111 1.439              True           True       True
+   selic   1.027     0.543    1.087      0.665  1.370 0.644              True           True       True
+  cambio   0.232     0.007    1.001      0.515 -0.164 0.131             False          False      False
