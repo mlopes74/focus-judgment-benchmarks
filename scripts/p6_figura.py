@@ -72,7 +72,7 @@ def main():
         axs[i, 0].set_ylabel("Slope β", fontsize=8.5, color="#444444")
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(OUT / f"fig1_beta_rmse.{ext}", dpi=200)
+        fig.savefig(OUT / f"fig1_beta_rmse.{ext}", dpi=300)
 
 
 if __name__ == "__main__":

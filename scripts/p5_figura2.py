@@ -47,7 +47,7 @@ def main():
                   fontsize=8.5, color="#444444")
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(f.OUT / f"fig2_beta_v3.{ext}", dpi=200)
+        fig.savefig(f.OUT / f"fig2_beta_v3.{ext}", dpi=300)
 
 
 if __name__ == "__main__":
