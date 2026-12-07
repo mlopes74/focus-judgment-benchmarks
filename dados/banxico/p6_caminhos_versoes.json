@@ -1,0 +1,28 @@
+{
+  "chronos-forecasting": "2.3.2",
+  "timesfm": "3.0.2",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "checkpoints": {
+    "chronos2": "amazon/chronos-2@29ec3766d36d6f73f0696f85560a422f50e8498c",
+    "timesfm25": "google/timesfm-2.5-200m-pytorch@1d952420fba87f3c6dee4f240de0f1a0fbc790e3"
+  },
+  "seed": 0,
+  "tempos_s": {
+    "cambio_naive": 0.0,
+    "cambio_ar1": 0.1,
+    "cambio_chronos2": 23.9,
+    "cambio_timesfm25": 162.8,
+    "inflacao_naive": 0.0,
+    "inflacao_ar1": 0.1,
+    "inflacao_chronos2": 1.1,
+    "inflacao_timesfm25": 77.7,
+    "juros_naive": 0.0,
+    "juros_ar1": 0.0,
+    "juros_chronos2": 1.1,
+    "juros_timesfm25": 98.3
+  },
+  "n_entradas": 1234
+}

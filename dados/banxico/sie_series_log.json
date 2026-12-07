@@ -1,0 +1,32 @@
+{
+  "baixado_em": "2026-12-07T12:18:55",
+  "series": {
+    "inpc": {
+      "id": "SP1",
+      "titulo": "IPC Por objeto del gasto                                                         Nacional I n d i c e   G e n e r a l",
+      "periodicidade": "Mensual",
+      "unidade": "Sin Unidad",
+      "n": 442,
+      "inicio": "1990-01-01",
+      "fim": "2026-10-01"
+    },
+    "fix": {
+      "id": "SF43718",
+      "titulo": "Tipo de cambio                                          Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
+      "periodicidade": "Diaria",
+      "unidade": "Pesos por Dólar",
+      "n": 8813,
+      "inicio": "1991-11-12",
+      "fim": "2026-12-04"
+    },
+    "fondeo": {
+      "id": "SF43773",
+      "titulo": "Tasa de fondeo bancario Mediana ponderada por volumen Tasa de interés en por ciento anual",
+      "periodicidade": "Diaria",
+      "unidade": "Sin Unidad",
+      "n": 7070,
+      "inicio": "1998-11-03",
+      "fim": "2026-12-04"
+    }
+  }
+}

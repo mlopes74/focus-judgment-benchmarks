@@ -1,4 +1,4 @@
-<!-- Copia do pre-registro do projeto. Unica alteracao em relacao ao original: na linha do nowcast (etapa P1) foi retirada uma comparacao com um manuscrito nao publicado. Nenhuma hipotese, amostra ou criterio foi alterado. -->
+<!-- Copia do registro do projeto (hipoteses e desenho de cada etapa, com adendos datados). Unica alteracao em relacao ao original: na linha do nowcast (etapa P1) foi retirada uma comparacao com um manuscrito nao publicado. Nenhuma hipotese, amostra ou criterio foi alterado. As datas citadas sao as dos commits do repositorio de trabalho dos autores, que nao e publico; o historico esta disponivel com o autor correspondente. -->
 
 # Pré-registro — viés do Focus
 
@@ -220,3 +220,99 @@ Estas mudanças foram feitas **depois** de ver a rodada-teste. Por isso o texto 
 ### P4a, adendo de 2026-11-30 (depois dos resultados, por apontamento do revisor)
 
 A regra da Selic descreve mal os 8 snapshots excluídos. Eles não são todos do início de 2002: são jan, fev, jun, out, nov e dez/2002 e jun e jul/2003. A história também não é "plana": a maioria das variações mensais é zero, e por isso o IQR dá zero. A regra em si (IQR < 0,01) não muda.
+
+---
+
+## Etapa P5: robustez pedida pelo parecer simulado da FRL (registrada em 2026-12-07, **depois** dos resultados de P1 a P4a; tudo aqui é exploratório)
+
+**Origem.** Parecer simulado `pesquisa/pareceres/2026-12-07-parecer-simulado-frl.md`. O parecerista já calculou parte destes números a partir de `p4a_painel_largo.csv`, e o coordenador os conferiu. Por isso nada desta etapa é teste confirmatório: o texto apresenta tudo como análise feita depois dos resultados.
+
+**Dados.** O painel já auditado `dados/resultados/p4a_painel.parquet` (h_A = 1, snapshots de 2002 em diante, versão principal: Selic sem os 8 snapshots com IQR zero; D com todos os snapshots). Nenhum modelo é rodado de novo. Única série nova: a meta de inflação do ano-alvo (SGS 13521), gravada em `dados/contrafactual/meta_inflacao_sgs13521.csv`.
+
+**Análises, fixadas antes de rodar o script `scripts/p5_robustez.py`:**
+
+1. **Incerteza do viés do Focus.** Para cada variável: média de y − F, erro-padrão por cluster de ano-alvo, p bilateral com t(G − 1), mediana das médias por ano-alvo, e o intervalo da média ao retirar um ano-alvo de cada vez.
+2. **Influência de um ano-alvo em β.** Para cada variável e B ∈ {M, macrocast, M3, ar1, naive, D}: β com intercepto ao retirar um ano-alvo de cada vez (mínimo, máximo e o ano retirado). Erro-padrão por cluster, sem bootstrap.
+3. **Câmbio sem a crise de 2002.** β com e sem intercepto contra cada B, retirando (a) os snapshots feitos em 2002 e (b) os feitos em 2002 e 2003. Inferência igual à do P4a (cluster por ano-alvo, t(G − 1), wild bootstrap de Webb, 9.999 réplicas, semente 0). Também a parcela da variância de F − B que vem dos snapshots de 2002–2003.
+4. **Meta de inflação como benchmark.** B = meta do ano-alvo A (benchmark "volta à meta", previsto no desenho original do projeto e não usado até aqui). Decomposição, β com e sem intercepto e EAM, como no P4a. Limite declarado: usamos a meta oficial final de cada ano; as metas de 2003 e 2004 foram alteradas depois de fixadas, então para esses dois alvos a meta usada pode não ser a que valia na data do snapshot. A análise 2 mostra o efeito de retirar cada um.
+5. **Múltiplos testes.** Família declarada agora: os testes unilaterais de β < 1 (p do wild bootstrap) das Tabelas 2 e 2b do paper v1, isto é, 3 variáveis × 5 benchmarks mecânicos (M, macrocast, M3, ar1, naive) × 2 especificações = 30 testes. Correção de Holm a 5%. Reporta-se quantos sobrevivem e quais.
+
+**Leitura combinada antes de rodar.** Se o β do câmbio contra o MACROCAST sem 2002 ficar longe de 1 ou com intervalo largo, o texto deixa de falar em "intervalo estreito" e passa a apoiar a fragilidade do resultado contra M também no AR(1) e no preço de mercado. Se nenhuma rejeição sobreviver a Holm, o texto diz isso.
+
+**Sem mudança** em hipóteses, amostras ou números de P1 a P4a.
+
+### P5, adendo de 2026-12-07 (depois de ver as saídas das análises 1 a 5)
+
+6. **Ordem de β e acurácia do benchmark.** Ao conferir as saídas, o coordenador notou que, no câmbio, β cresce junto com o erro absoluto médio do benchmark. Análise acrescentada: para cada variável, a correlação de postos (Spearman) entre β com intercepto e o EAM do benchmark, nos oito benchmarks com resultados (M, macrocast, M3, chronos2, timesfm25, ar1, naive e D; sete no IPCA, que não tem D). É descritiva, com 7 ou 8 pontos que não são independentes (M e M3 são médias dos outros); o texto a apresenta assim, sem teste formal.
+
+### P5, segundo adendo de 2026-12-07 (depois do parecer do revisor metodológico, `pesquisa/pareceres/2026-12-07-p5-paper-v2.md`: REPROVADO por look-ahead na meta)
+
+7. **Meta de inflação em tempo real (correção de erro).** A série SGS 13521 traz a meta final de cada ano. Para os alvos 2003 e 2004 ela foi alterada depois de fixada: a de 2003 era 3,25% (Res. CMN 2.842, 28/06/2001) até a Res. 2.972, de 27/06/2002, que a levou a 4,0%; a de 2004 era 3,75% (Res. 2.972) até a Res. 3.108, de 25/06/2003, que a levou a 5,5%. A análise principal passa a usar a meta vigente na data do snapshot: 3,25 para o alvo 2003 nos snapshots anteriores a 27/06/2002 e 3,75 para o alvo 2004 nos anteriores a 25/06/2003 (10 snapshots). A versão com a meta final do SGS fica como robustez (`meta_sgs_final`). As datas das resoluções vêm de fontes secundárias e precisam ser conferidas na tabela de metas do BCB antes da submissão.
+8. **Holm com o ano corrente.** Além da família de 30 testes do ano seguinte, reporta-se a família de 60 (os mesmos testes nos dois horizontes, h_A = 0 e 1).
+9. **Ordem de β e acurácia em outras amostras.** A correlação de postos da análise 6 passa a ser reportada também por amostra (2002+, 2006+, 2010+ no câmbio), por horizonte e com a raiz do erro quadrático médio, a partir dos CSVs já auditados (`p4a_beta`, `p4a_acuracia`, `p2*_beta`, `p2*_acuracia`). Saída: `p5_ordem_amostras.csv`.
+10. Na análise 1, o script grava também os três anos-alvo com maior erro médio e a parcela deles no total (não listados antes).
+
+---
+
+## Etapa P6: segunda pesquisa, a do Banco do México (fixado em 2026-12-07, antes de baixar ou abrir qualquer dado da pesquisa mexicana)
+
+**Origem.** O parecer simulado da FRL (duas rodadas) aponta que o artigo é um estudo de um único país. Decisão do PI em 2026-12-07: incluir uma segunda pesquisa antes de submeter, e que ela seja a do Banxico, porque tem as mesmas três variáveis do Focus, inclusive o câmbio.
+
+**Por que esta etapa é confirmatória.** As hipóteses abaixo vêm dos resultados do Brasil (P1 a P5) e são escritas antes de ver qualquer número do México. O que se conhece até aqui é só o manual dos microdados (estrutura do arquivo e questionário).
+
+**Pesquisa.** *Encuesta sobre las Expectativas de los Especialistas en Economía del Sector Privado* (Banxico), mensal, microdados por analista desde jan/1999. F = mediana entre os analistas, por mês de pesquisa e variável, exigindo pelo menos 5 respostas.
+
+**Variáveis e alvos** (A = ano-alvo; Y = ano da pesquisa; h_A = A − Y ∈ {0, 1}; alvos com A ≤ 2025):
+- **Inflação:** inflação geral dez/dez do ano A ("Inflación general al cierre del año"). Realizado: variação do INPC de dezembro de A sobre dezembro de A − 1.
+- **Câmbio:** peso por dólar no fechamento do ano A. Realizado: FIX do último dia útil de A.
+- **Juros:** taxa de fondeo interbancário no fechamento do 4º trimestre de A. Realizado: a taxa de fondeo bancário do último dia útil de A. Se a série da pesquisa começar depois de 2002, a amostra dos juros começa no primeiro mês disponível.
+- As séries realizadas vêm da API SIE do Banxico; os identificadores e a data do download são gravados.
+
+**Snapshots.** Uma pesquisa por mês m, de jan/2002 a dez/2025 (a mesma janela do Brasil), quando a variável existir.
+
+**Data da informação (tempo real).** O arquivo só traz o mês da pesquisa; a coleta ocorre ao longo do mês, em dias que variam (em dezembro costuma ser mais cedo). Por isso há duas datas, que delimitam a verdade:
+- **t0 (principal): último dia útil do mês m − 1.** Nenhum analista respondeu antes dela, então não há look-ahead possível. O custo: os analistas sabem até algumas semanas a mais que o benchmark, e essa informação entra em F − B. Isso tende a levar β para cima no câmbio e nos juros, isto é, contra as hipóteses HB1 e HB2.
+- **t1 (limite oposto, robustez): último dia útil do mês m.** Todos os analistas já tinham respondido; o benchmark sabe mais que eles. Tende a levar β para baixo.
+- Uma conclusão só é dita robusta se valer nas duas datas.
+- **Inflação:** INPC mensal de jan/1996 até m − 1 (publicado por volta do dia 9 de m), estendido com a mediana da própria pesquisa para a inflação do mês m, como no P1. Limite declarado: nas pesquisas coletadas antes do dia 9, parte dos analistas pode não ter visto o INPC de m − 1. Em t1 nada muda para a inflação.
+- **Câmbio e juros:** valores de fim de mês desde jan/1996 (câmbio; o peso flutua desde dez/1994) e desde jan/2000 (juros), até t0 ou t1.
+
+**Benchmarks.** Os mesmos do Brasil, com as mesmas funções e os mesmos checkpoints fixados: `chronos2`, `timesfm25`, **M** (média dos dois), `macrocast` (checkpoint com dados até dez/(Y − 1); o de 2023 de 2024 em diante), **M3**, `naive` (sem mudança; na inflação, como no P1) e `ar1` (como em P1, P2 e P2b). Na inflação, também a **meta** (3% para A ≥ 2003; 4,5% para 2002), a conferir na fonte. Não há benchmark de preço de mercado nesta etapa (limite declarado). Nos juros vale a regra do P4a: snapshots cujo contexto tem IQR das diferenças < 0,01 p.p. saem da análise principal, para todos os benchmarks.
+
+**Estimativas.** Para cada variável, horizonte e benchmark: decomposição y − F = (y − B) + J_B; β em y − B = α + β(F − B) + u (principal) e sem intercepto (comparação); EAM e REQM do benchmark e da pesquisa. Inferência igual à do P4a: cluster por ano-alvo, t(G − 1), wild cluster bootstrap de Webb com 9.999 réplicas e semente 0, restrito sob β = 1. Além disso: β ao retirar um ano-alvo de cada vez.
+
+**Hipóteses confirmatórias** (5%, unilaterais, wild bootstrap, data t0; as duas formam uma família, corrigida por Holm):
+- **HB1:** no câmbio, ano corrente (h_A = 0), β < 1 contra `naive`.
+- **HB2:** no câmbio, ano seguinte (h_A = 1), β < 1 contra `naive`.
+
+**Previsões secundárias** (descritivas, sem teste formal; o texto diz se cada uma se confirmou):
+- **PB3 (ordem):** no câmbio, a correlação de postos entre β e a REQM do benchmark, nos sete benchmarks mecânicos, é positiva nos dois horizontes. "Replica" se for ≥ 0,5; "não replica" se for < 0,5. O resultado do Brasil a um ano à frente (0,90 em 2002+, mas 0,21 em 2006+) já mostrou que essa ordem é instável; por isso a previsão é reportada também para a amostra 2006+.
+- **PB4 (inflação):** a pesquisa subestima a inflação do ano seguinte (média de y − F > 0) e fica acima da meta (média de F − meta > 0).
+- **PB5 (inflação e juros):** com intercepto, β = 1 não é rejeitado contra nenhum benchmark mecânico no ano seguinte.
+- **PB6 (dependência do benchmark):** no câmbio, a decisão sobre β < 1 contra M difere da decisão contra `macrocast` ou contra `ar1` em pelo menos um horizonte.
+
+**Múltiplos testes.** Além de HB1 e HB2, reporta-se Holm na família de 30 testes com intercepto (3 variáveis × 5 benchmarks mecânicos × 2 horizontes), como informação.
+
+**Contaminação.** Anos de choque fixados agora: câmbio 2008, 2016 e 2020; inflação 2017, 2021 e 2022; juros 2008, 2009 e 2022. Mesma leitura do P4a (erro absoluto de `chronos2` ou `timesfm25` menor que a metade do de `macrocast` é sinal de alerta).
+
+**O que entra no artigo.** Os resultados entram quaisquer que sejam, inclusive se HB1 e HB2 falharem. Se falharem, o texto diz que o resultado do câmbio não se repetiu no México.
+
+**Limites declarados.** A data exata de cada resposta não é conhecida (daí t0 e t1). A mediana é calculada por nós a partir dos microdados e pode diferir da publicada por arredondamento ou por respostas revisadas. O MACROCAST é usado fora do domínio em que foi avaliado, como no Brasil. A taxa de fondeo antes de 2008 não tinha meta explícita.
+
+**Exploratório já previsto.** Dispersão entre analistas (os microdados permitem β por analista); CETES de 28 dias como alternativa de juros; data de informação no dia 15 do mês.
+
+### P6, adendo de 2026-12-07 (depois dos resultados, por apontamento do revisor: `pesquisa/pareceres/2026-12-07-p6-banxico.md`)
+
+Desvios e lacunas da seção P6 que só apareceram ao rodar. Nenhum muda as hipóteses nem os números.
+- **Inflação, dezembro do ano corrente:** é descartado (24 snapshots), porque o contexto da inflação já vai até o mês da pesquisa e o benchmark não tem passo a prever.
+- **Câmbio, ano corrente:** a pergunta sobre o fechamento do ano corrente não existe nas pesquisas de dezembro até 2012. Por isso há 277 snapshots em t0 e 264 em t1, e não 288.
+- **Juros:** a pergunta sobre a taxa de fondeo só existe desde ago/2010. Os anos de choque pré-registrados de 2008 e 2009 ficam fora da amostra; o teste de contaminação dos juros tem um ano só (2022).
+- **Juros, realizado:** a taxa de fondeo bancário do último dia útil fica, em média, cerca de 0,10 p.p. acima da taxa-objetivo, e as medianas da pesquisa de dezembro se concentram na taxa-objetivo. O erro médio dos juros no México não é interpretado no texto. Robustez exploratória prevista: taxa-objetivo (SIE SF61745) como realizado e como histórico.
+- **MACROCAST em janeiro, t0:** o checkpoint usa dados até dezembro do ano anterior, o mesmo mês da data da informação. Não é look-ahead, mas a folga é zero.
+- **Pré-registro:** está no repositório local do projeto, sem carimbo externo. O texto diz "pre-registered in the project repository" e não alega registro público.
+- **Robustez dos juros (exploratória, definida em 2026-12-07 depois dos resultados):** troca-se só o realizado, que passa a ser a taxa-objetivo (SIE SF61745) do último dia útil do ano. As previsões dos benchmarks não são refeitas (continuam partindo do histórico do fondeo); refazê-las com o histórico da taxa-objetivo exigiria rodar os modelos de novo e a série só existe desde 2008. Script `scripts/p6_extra.py`, que grava também o erro-padrão do erro médio da pesquisa mexicana e sua sensibilidade a anos-alvo isolados.
+
+### Adendos de 2026-12-07 pedidos pelos pareceres da v3 (`2026-12-07-paper-v3.md`, `2026-12-07-parecer-simulado-frl-rodada3.md` e `2026-12-07-referencias-paper-v3.md`); tudo descritivo ou exploratório
+- **P5, meta ajustada:** a Carta Aberta do BCB de 21/01/2003 fixou metas ajustadas de 8,5% para 2003 e 5,5% para 2004. Variante `meta_ajustada_2003` em `p5_meta.csv`: o alvo 2004 usa 5,5% nos snapshots de 21/01/2003 a 24/06/2003 (5 snapshots). A análise principal continua com a meta oficial do CMN vigente na data.
+- **Momentos da fórmula do peso** (`scripts/p6_momentos.py` → `p6_momentos.csv`): desvio-padrão do erro de cada benchmark e da pesquisa, correlação entre os dois e a razão covariância/variância do erro da pesquisa, para os dois países. Substituem a correlação de postos como evidência principal no texto.
+- **Menor razão de erro nos anos de choque do México** (`p6_choques_razao.csv`) e **placar das hipóteses e previsões do P6** (`p6_placar.csv`), gerados pelo mesmo script a partir dos CSVs já auditados.

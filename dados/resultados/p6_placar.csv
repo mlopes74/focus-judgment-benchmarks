@@ -1,0 +1,9 @@
+item,criterio,valor,confirmada
+HB1,"cambio, ano corrente, beta < 1 contra naive, t0, Holm entre HB1 e HB2, 5%",0.1792,False
+HB2,"cambio, ano seguinte, idem",0.0766,False
+PB3 ano seguinte,"Spearman beta x REQM >= 0,5 (t0)",0.8929,True
+PB3 ano corrente,"Spearman beta x REQM >= 0,5 (t0)",0.4286,False
+PB4,inflacao do ano seguinte: media de y - F > 0 e F acima da meta,0.6505,True
+PB5,"inflacao e juros, ano seguinte: beta = 1 nao rejeitado contra nenhum mecanico",,True
+PB6 em t0,cambio: decisao contra M difere da decisao contra macrocast ou ar1,,False
+PB6 em t1,"idem, data t1",,True

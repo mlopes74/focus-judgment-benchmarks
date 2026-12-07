@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 dados/mercado/b3_ts_cache/
+dados/banxico/bruto/
+.env
